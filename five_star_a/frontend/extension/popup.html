@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>5*A Capture</title>
+	<style>
+		body { font-family: "Space Grotesk", sans-serif; width: 340px; margin: 0; padding: 12px; background: #f6f0e3; }
+		h1 { font-family: "Cormorant Garamond", serif; margin: 0 0 10px; }
+		textarea, input, button, select { width: 100%; box-sizing: border-box; margin-top: 8px; }
+		textarea, input, select { border: 1px solid #b6ab96; border-radius: 8px; padding: 8px; }
+		button { border: 0; border-radius: 999px; padding: 9px; background: #b15f38; color: #fff; font-weight: 700; }
+		.small { font-size: 12px; color: #544f45; margin-top: 6px; }
+	</style>
+</head>
+<body>
+	<h1>Quick Capture</h1>
+	<input id="api-base" placeholder="API base URL" value="http://localhost:8000" />
+	<input id="auth-token" placeholder="Bearer token" />
+	<select id="project-id"><option value="">Select project</option></select>
+	<input id="task-title" placeholder="Task title" />
+	<textarea id="task-desc" rows="4" placeholder="Task details"></textarea>
+	<button id="reload-projects" type="button">Reload Projects</button>
+	<button id="save-task" type="button">Save to 5*A</button>
+	<div class="small" id="status"></div>
+	<script>
+		const apiBaseInput = document.getElementById("api-base");
+		const tokenInput = document.getElementById("auth-token");
+		const projectSelect = document.getElementById("project-id");
+		const statusNode = document.getElementById("status");
+
+		function setStatus(text) {
+			statusNode.textContent = text;
+		}
+
+		async function loadSavedSettings() {
+			const data = await chrome.storage.sync.get(["apiBase", "token", "projectId"]);
+			if (data.apiBase) apiBaseInput.value = data.apiBase;
+			if (data.token) tokenInput.value = data.token;
+			if (data.token) {
+				await loadProjects();
+				if (data.projectId) {
+					projectSelect.value = data.projectId;
+				}
+			}
+		}
+
+		async function loadProjects() {
+			const apiBase = apiBaseInput.value.trim() || "http://localhost:8000";
+			const token = tokenInput.value.trim();
+			if (!token) {
+				setStatus("Add token first.");
+				return;
+			}
+
+			setStatus("Loading projects...");
+			try {
+				const response = await fetch(`${apiBase}/projects?page=1&page_size=200`, {
+					headers: { Authorization: `Bearer ${token}` },
+				});
+				if (!response.ok) {
+					throw new Error("Could not load projects");
+				}
+				const payload = await response.json();
+				const projects = payload.projects || [];
+				projectSelect.innerHTML = projects
+					.map((project) => `<option value="${project.id}">${project.name}</option>`)
+					.join("");
+				setStatus(`Loaded ${projects.length} project(s).`);
+			} catch (error) {
+				setStatus(error.message || "Project load failed.");
+			}
+		}
+
+		document.getElementById("reload-projects").addEventListener("click", async () => {
+			await loadProjects();
+		});
+
+		document.getElementById("save-task").addEventListener("click", async () => {
+			const title = document.getElementById("task-title").value.trim();
+			const description = document.getElementById("task-desc").value.trim();
+			const projectId = projectSelect.value;
+			const apiBase = apiBaseInput.value.trim() || "http://localhost:8000";
+			const token = tokenInput.value.trim();
+
+			if (!title || !projectId || !token) {
+				setStatus("Token, project, and title are required.");
+				return;
+			}
+
+			await chrome.storage.sync.set({ apiBase, token, projectId });
+			chrome.runtime.sendMessage(
+				{
+					type: "CREATE_TASK",
+					payload: { title, description, projectId, apiBase, token },
+				},
+				(response) => {
+					if (chrome.runtime.lastError) {
+						setStatus(chrome.runtime.lastError.message);
+						return;
+					}
+					if (response?.ok) {
+						setStatus("Task created successfully.");
+					} else {
+						setStatus(response?.error || "Task creation failed.");
+					}
+				},
+			);
+		});
+
+		loadSavedSettings();
+	</script>
+</body>
+</html>

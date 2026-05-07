@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Register | 5*A</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="../assets/css/themes.css" />
+	<link rel="stylesheet" href="../assets/css/main.css" />
+	<link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+	<main style="width:min(560px, 92vw); margin:3rem auto; background:rgba(255,255,255,.82); padding:1.2rem; border-radius:16px;">
+		<h1 class="brand-mark">Create Account</h1>
+		<p class="muted">Start planning with Five Star A.</p>
+		<div id="error-message" style="color:#cc0000; margin-bottom:1rem; display:none;"></div>
+		<form id="register-form" class="stack">
+			<input id="reg-fullname" type="text" placeholder="Full name" style="padding:.6rem; border-radius:10px; border:1px solid #b8b2a6;" />
+			<input id="reg-email" type="email" placeholder="Email" required style="padding:.6rem; border-radius:10px; border:1px solid #b8b2a6;" />
+			<input id="reg-username" type="text" placeholder="Username" required style="padding:.6rem; border-radius:10px; border:1px solid #b8b2a6;" />
+			<input id="reg-password" type="password" placeholder="Password" required style="padding:.6rem; border-radius:10px; border:1px solid #b8b2a6;" />
+			<input id="reg-confirm" type="password" placeholder="Confirm password" required style="padding:.6rem; border-radius:10px; border:1px solid #b8b2a6;" />
+			<button class="btn btn-primary" type="submit">Create Account</button>
+		</form>
+		<p><a href="login.html">Already have an account?</a></p>
+	</main>
+	<script type="module">
+		import { register, storeToken } from "../js/auth.js";
+
+		document.getElementById("register-form").addEventListener("submit", async (e) => {
+			e.preventDefault();
+			const errorDiv = document.getElementById("error-message");
+			const payload = {
+				full_name: document.getElementById("reg-fullname").value.trim() || null,
+				email: document.getElementById("reg-email").value.trim(),
+				username: document.getElementById("reg-username").value.trim(),
+				password: document.getElementById("reg-password").value,
+				confirm_password: document.getElementById("reg-confirm").value,
+			};
+
+			if (!payload.email || !payload.username || !payload.password) {
+				errorDiv.textContent = "Please fill in all required fields.";
+				errorDiv.style.display = "block";
+				return;
+			}
+
+			if (payload.password !== payload.confirm_password) {
+				errorDiv.textContent = "Passwords do not match.";
+				errorDiv.style.display = "block";
+				return;
+			}
+
+			if (payload.password.length < 8) {
+				errorDiv.textContent = "Password must be at least 8 characters.";
+				errorDiv.style.display = "block";
+				return;
+			}
+
+			try {
+				const result = await register(payload);
+				storeToken(result.token.access_token);
+				window.location.href = "../public/index.html";
+			} catch (err) {
+				errorDiv.textContent = err.message || "Registration failed. Please try again.";
+				errorDiv.style.display = "block";
+			}
+		});
+	</script>
+</body>
+</html>

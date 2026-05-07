@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Login | 5*A</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="../assets/css/themes.css" />
+	<link rel="stylesheet" href="../assets/css/main.css" />
+	<link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+	<main style="width:min(460px, 92vw); margin:4rem auto; background:rgba(255,255,255,.8); padding:1.2rem; border-radius:16px;">
+		<h1 class="brand-mark">Welcome Back</h1>
+		<p class="muted">Log in to your 5*A workspace.</p>
+		<div id="error-message" style="color:#cc0000; margin-bottom:1rem; display:none;"></div>
+		<form id="login-form" class="stack">
+			<label>Username<input id="login-username" type="text" required style="width:100%; padding:.6rem; border-radius:10px; border:1px solid #b8b2a6;" /></label>
+			<label>Password<input id="login-password" type="password" required style="width:100%; padding:.6rem; border-radius:10px; border:1px solid #b8b2a6;" /></label>
+			<button class="btn btn-primary" type="submit">Sign In</button>
+		</form>
+		<p><a href="register.html">Create an account</a></p>
+	</main>
+	<script type="module">
+		import { login, storeToken } from "../js/auth.js";
+		import { getApiBaseUrl } from "../js/api.js";
+
+		document.getElementById("login-form").addEventListener("submit", async (e) => {
+			e.preventDefault();
+			const errorDiv = document.getElementById("error-message");
+			const username = document.getElementById("login-username").value.trim();
+			const password = document.getElementById("login-password").value;
+
+			if (!username || !password) {
+				errorDiv.textContent = "Please enter username and password.";
+				errorDiv.style.display = "block";
+				return;
+			}
+
+			try {
+				const result = await login(username, password);
+				storeToken(result.access_token);
+				window.location.href = "../public/index.html";
+			} catch (err) {
+				errorDiv.textContent = err.message || "Login failed. Please try again.";
+				errorDiv.style.display = "block";
+			}
+		});
+	</script>
+</body>
+</html>

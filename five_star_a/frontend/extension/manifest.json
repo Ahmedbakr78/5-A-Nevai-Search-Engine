@@ -1,0 +1,21 @@
+{
+	"manifest_version": 3,
+	"name": "5*A Quick Capture",
+	"version": "0.1.0",
+	"description": "Capture tasks from any webpage into Five Star A.",
+	"permissions": ["storage", "activeTab"],
+	"host_permissions": ["http://localhost:8000/*"],
+	"action": {
+		"default_title": "5*A Capture",
+		"default_popup": "popup.html"
+	},
+	"background": {
+		"service_worker": "background.js"
+	},
+	"content_scripts": [
+		{
+			"matches": ["<all_urls>"],
+			"js": ["content.js"]
+		}
+	]
+}

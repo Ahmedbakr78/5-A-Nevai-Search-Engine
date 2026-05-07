@@ -1,0 +1,135 @@
+:root {
+	--font-display: "Cormorant Garamond", serif;
+	--font-body: "Space Grotesk", sans-serif;
+
+	/* Zara-inspired black & white palette */
+	--ink-900: #000000;
+	--ink-800: #1a1a1a;
+	--ink-700: #2d2d2d;
+	--ink-600: #404040;
+	--ink-500: #666666;
+	--ink-400: #999999;
+	--ink-300: #cccccc;
+	--ink-200: #e5e5e5;
+	--ink-100: #f5f5f5;
+	--white: #ffffff;
+
+	/* Accent colors (minimal, editorial) */
+	--accent-primary: #000000;
+	--accent-secondary: #666666;
+	--accent-success: #000000;
+	--accent-danger: #cc0000;
+
+	/* Borders & shadows */
+	--border-light: 1px solid var(--ink-200);
+	--border-medium: 1px solid var(--ink-300);
+	--shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.08);
+	--shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.12);
+	--shadow-card: 0 1px 4px rgba(0, 0, 0, 0.06);
+
+	/* Radii (minimal, sharp edges) */
+	--radius-sm: 2px;
+	--radius-md: 4px;
+	--radius-lg: 8px;
+
+	/* Gradients (minimal, editorial) */
+	--gradient-page: linear-gradient(180deg, var(--white) 0%, var(--ink-100) 100%);
+	--gradient-panel: linear-gradient(180deg, var(--white) 0%, var(--ink-100) 100%);
+	--gradient-sidebar: linear-gradient(180deg, var(--ink-100) 0%, var(--white) 100%);
+}
+
+/* Dark Theme - High contrast black & white */
+[data-theme="dark"] {
+	--ink-900: #ffffff;
+	--ink-800: #f5f5f5;
+	--ink-700: #e5e5e5;
+	--ink-600: #cccccc;
+	--ink-500: #999999;
+	--ink-400: #666666;
+	--ink-300: #404040;
+	--ink-200: #2d2d2d;
+	--ink-100: #1a1a1a;
+	--white: #000000;
+
+	--accent-primary: #ffffff;
+	--accent-secondary: #999999;
+	--accent-success: #ffffff;
+	--accent-danger: #ff3333;
+
+	--border-light: 1px solid var(--ink-200);
+	--border-medium: 1px solid var(--ink-300);
+	--shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
+	--shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.5);
+	--shadow-card: 0 1px 4px rgba(0, 0, 0, 0.4);
+
+	--gradient-page: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+	--gradient-panel: linear-gradient(180deg, #0a0a0a 0%, #141414 100%);
+	--gradient-sidebar: linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
+}
+
+[data-theme="dark"] body {
+	color: var(--ink-900);
+	background: var(--gradient-page);
+}
+
+[data-theme="dark"] .app-shell {
+	background: var(--gradient-panel);
+	box-shadow: var(--shadow-soft);
+}
+
+[data-theme="dark"] .app-sidebar {
+	border-right-color: var(--ink-200);
+	background: var(--gradient-sidebar);
+}
+
+[data-theme="dark"] .app-sidebar {
+	border-bottom-color: var(--ink-200);
+}
+
+[data-theme="dark"] .pill {
+	border-color: var(--ink-200);
+	background: var(--ink-100);
+	color: var(--ink-700);
+}
+
+[data-theme="dark"] .btn-soft {
+	color: var(--ink-700);
+	background: var(--ink-100);
+	border-color: var(--ink-200);
+}
+
+[data-theme="dark"] .input-control,
+[data-theme="dark"] .select-control,
+[data-theme="dark"] textarea.input-control {
+	background: var(--ink-100);
+	border-color: var(--ink-200);
+	color: var(--ink-900);
+}
+
+[data-theme="dark"] .notification-item {
+	border-color: var(--ink-200);
+	background: var(--ink-100);
+}
+
+[data-theme="dark"] .notification-item.unread {
+	border-color: var(--accent-primary);
+	background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .server-status-indicator {
+	background: var(--ink-100);
+	border-color: var(--ink-200);
+}
+
+[data-theme="dark"] .server-status-text {
+	color: var(--ink-700);
+}
+
+[data-theme="dark"] .server-offline-banner {
+	background: var(--ink-100);
+	border-color: var(--accent-danger);
+}
+
+[data-theme="dark"] .server-offline-banner strong {
+	color: var(--accent-danger);
+}

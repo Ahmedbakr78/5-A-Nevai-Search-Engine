@@ -1,0 +1,10 @@
+{
+	"name": "5*A - Five Star A",
+	"short_name": "5*A",
+	"description": "Advanced task management for planning, focus, and team execution.",
+	"start_url": "./index.html",
+	"display": "standalone",
+	"background_color": "#f4f1e7",
+	"theme_color": "#1f1f1b",
+	"icons": []
+}

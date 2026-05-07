@@ -1,0 +1,185 @@
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100%;
+}
+
+body {
+	font-family: var(--font-body);
+	color: var(--ink-900);
+	background: var(--gradient-page);
+	line-height: 1.5;
+	letter-spacing: 0.01em;
+}
+
+#app {
+	min-height: 100vh;
+}
+
+.app-shell {
+	width: min(1400px, 96vw);
+	margin: 2rem auto;
+	border-radius: var(--radius-lg);
+	background: var(--gradient-panel);
+	box-shadow: var(--shadow-soft);
+	border: var(--border-light);
+	display: grid;
+	grid-template-columns: 300px 1fr;
+	overflow: hidden;
+	animation: reveal-shell 0.6s ease;
+}
+
+.app-sidebar {
+	padding: 2rem 1.5rem;
+	border-right: var(--border-light);
+	background: var(--gradient-sidebar);
+}
+
+.app-main {
+	padding: 2rem 2.5rem 2.5rem;
+}
+
+.stack {
+	display: grid;
+	gap: 1.25rem;
+}
+
+.muted {
+	color: var(--ink-500);
+}
+
+/* Zara-inspired minimal brand */
+.brand-mark {
+	font-family: var(--font-display);
+	font-size: 3.5rem;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	color: var(--ink-900);
+	margin: 0;
+	text-transform: uppercase;
+}
+
+/* Minimal input controls */
+.input-control,
+.select-control,
+textarea.input-control {
+	width: 100%;
+	padding: 0.875rem 1rem;
+	border: var(--border-medium);
+	border-radius: var(--radius-sm);
+	background: var(--white);
+	color: var(--ink-900);
+	font-family: var(--font-body);
+	font-size: 0.95rem;
+	transition: all 0.2s ease;
+}
+
+.input-control:focus,
+.select-control:focus,
+textarea.input-control:focus {
+	outline: none;
+	border-color: var(--ink-900);
+	box-shadow: 0 0 0 1px var(--ink-900);
+}
+
+/* Minimal button styles */
+.btn {
+	padding: 0.875rem 1.75rem;
+	border: var(--border-medium);
+	border-radius: var(--radius-sm);
+	font-family: var(--font-body);
+	font-size: 0.9rem;
+	font-weight: 500;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.btn-primary {
+	background: var(--ink-900);
+	color: var(--white);
+	border-color: var(--ink-900);
+}
+
+.btn-primary:hover {
+	background: var(--ink-700);
+	border-color: var(--ink-700);
+}
+
+.btn-soft {
+	background: var(--white);
+	color: var(--ink-700);
+	border-color: var(--ink-300);
+}
+
+.btn-soft:hover {
+	border-color: var(--ink-900);
+	color: var(--ink-900);
+}
+
+/* Server status */
+.server-status-indicator {
+	padding: 0.5rem 1rem;
+	border: var(--border-light);
+	border-radius: var(--radius-sm);
+	background: var(--white);
+}
+
+.server-status-text {
+	color: var(--ink-700);
+	font-size: 0.85rem;
+}
+
+.server-offline-banner {
+	padding: 1.25rem 1.5rem;
+	border: 2px solid var(--accent-danger);
+	border-radius: var(--radius-md);
+	background: var(--white);
+	margin: 1rem 0;
+}
+
+.server-offline-banner strong {
+	color: var(--accent-danger);
+	font-weight: 600;
+}
+
+/* Error banner */
+.error-banner {
+	padding: 1rem 1.25rem;
+	border-left: 3px solid var(--accent-danger);
+	background: var(--ink-100);
+	color: var(--ink-900);
+	border-radius: var(--radius-sm);
+}
+
+@keyframes reveal-shell {
+	from {
+		opacity: 0;
+		transform: translateY(16px) scale(0.995);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@media (max-width: 1024px) {
+	.app-shell {
+		grid-template-columns: 1fr;
+	}
+
+	.app-sidebar {
+		border-right: 0;
+		border-bottom: var(--border-light);
+	}
+	
+	.app-main {
+		padding: 1.5rem;
+	}
+}

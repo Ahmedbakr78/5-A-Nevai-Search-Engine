@@ -1,0 +1,91 @@
+.view-frame {
+	background: rgba(255, 255, 255, 0.72);
+	border-radius: var(--radius-lg);
+	border: 1px solid rgba(31, 31, 27, 0.1);
+	padding: 1rem;
+}
+
+.kanban {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 0.8rem;
+}
+
+.kanban-column {
+	background: rgba(93, 107, 77, 0.09);
+	border-radius: var(--radius-md);
+	padding: 0.72rem;
+	min-height: 220px;
+}
+
+.calendar-grid {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(70px, 1fr));
+	gap: 0.4rem;
+}
+
+.calendar-grid-head {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(70px, 1fr));
+	gap: 0.4rem;
+}
+
+.calendar-cell-head {
+	padding: 0.35rem;
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--ink-500);
+}
+
+.calendar-cell {
+	min-height: 72px;
+	border-radius: 11px;
+	background: rgba(255, 255, 255, 0.6);
+	border: 1px dashed rgba(31, 31, 27, 0.18);
+	padding: 0.3rem;
+	font-size: 0.78rem;
+}
+
+.calendar-task {
+	margin-top: 0.2rem;
+	padding: 0.12rem 0.25rem;
+	border-radius: 6px;
+	background: rgba(177, 95, 56, 0.15);
+	font-size: 0.72rem;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.matrix {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem;
+}
+
+.quadrant {
+	min-height: 140px;
+	border-radius: var(--radius-md);
+	border: 1px solid rgba(31, 31, 27, 0.15);
+	padding: 0.6rem;
+}
+
+.matrix-item {
+	margin-top: 0.35rem;
+	padding: 0.22rem 0.4rem;
+	border-radius: 7px;
+	background: rgba(93, 107, 77, 0.12);
+	font-size: 0.8rem;
+}
+
+.map-canvas {
+	min-height: 300px;
+	border-radius: var(--radius-md);
+	background: linear-gradient(140deg, rgba(93, 107, 77, 0.2), rgba(190, 210, 216, 0.5));
+	border: 1px solid rgba(31, 31, 27, 0.16);
+	display: grid;
+	place-items: center;
+	color: var(--ink-700);
+	font-size: 0.94rem;
+}
